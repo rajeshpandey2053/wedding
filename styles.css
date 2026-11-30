@@ -71,3 +71,40 @@ header .text-button{border-bottom:0}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Oxblood velvet, oxblood sealing wax and softly burnished metal. */
+.invitation-only {
+  background: radial-gradient(ellipse at 50% 34%, #541f2cd9, #210c16ed 78%),
+    url('assets/curtain.jpg') center / cover;
+}
+.invitation-only .invitation-stage {
+  border-color: #a38a68;
+  box-shadow: 0 0 0 2px #30141d, 0 0 0 3px #907758, 0 18px 46px #10071099;
+}
+.invitation-stage #hero-art {
+  filter: saturate(.44) brightness(1.06) contrast(.98);
+}
+.curtain-panel { filter: saturate(.77) brightness(.87); }
+.curtain-names, .curtain-copy { color: #f7eee5; }
+.curtain-names span, .gold-divider, .curtain-date { color: #d3b898; }
+.ceremonial-seal {
+  position: relative;
+  color: #f6e6cd;
+  border-color: #b19470;
+  background: radial-gradient(ellipse at 33% 25%, #8b4150, #5a1b2b 53%, #330f1c 95%);
+  box-shadow: inset 0 1px 3px #e5baa27a, inset 0 -5px 9px #260810, 0 3px 0 #38111c, 0 8px 20px #13050c88;
+  text-shadow: 0 1px 2px #280911;
+}
+.ceremonial-seal::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 6px;
+  border: 1px solid #c9a68380;
+  border-radius: 50%;
+}
+.ceremonial-seal small { color: #f7e9da; letter-spacing: .1em; }
+.curtain-pelmet {
+  height: 5px;
+  background: linear-gradient(#4a2830, #b49c7d 45%, #654631 65%, #341625);
+}

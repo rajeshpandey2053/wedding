@@ -82,7 +82,7 @@ header .text-button{border-bottom:0}
   box-shadow: 0 0 0 2px #30141d, 0 0 0 3px #907758, 0 18px 46px #10071099;
 }
 .invitation-stage #hero-art {
-  filter: saturate(.80) brightness(1.035) contrast(1.025);
+  filter: saturate(.76) brightness(1.0) contrast(1.035);
 }
 .curtain-panel { filter: saturate(.94) brightness(.96); }
 .curtain-names, .curtain-copy { color: #f7eee5; }

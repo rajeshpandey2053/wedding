@@ -36,3 +36,38 @@ header .text-button{border-bottom:0}
 @media(max-width:600px){.details-inner{padding:42px 20px}.details-events{grid-template-columns:1fr}.family-grid{gap:14px}.scroll-invitation{bottom:8px;font-size:11px}}
 
 .family-grid .family-placeholder{font-size:11px;color:#94745e;margin-top:12px}
+
+.wedding-details {
+  background: linear-gradient(#431021da, #390b19ef), url('assets/curtain.jpg') center top / cover;
+}
+.details-inner {
+  border-radius: 46% 46% 4px 4px / 44px 44px 4px 4px;
+  background: radial-gradient(ellipse at 50% 0, #fffaf0, #f8e8cf 68%, #eed2a4);
+  box-shadow: inset 0 0 26px #a36c2b24, 0 18px 56px #21030c88;
+}
+.details-events article {
+  border-width: 1px 0;
+  background: linear-gradient(180deg, #fbefda, transparent);
+}
+.family-ledger {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 4vw, 48px);
+  margin: 24px auto 36px;
+  text-align: start;
+}
+.family-ledger article { border-top: 1px solid #c5a06c; }
+.family-ledger h4, .family-hosts h4 { color: #762332; font-size: 21px; margin: 18px 0; }
+.family-ledger dl { margin: 0; }
+.family-ledger dt { color: #795731; font-size: 13px; margin-top: 14px; }
+.family-ledger dd, .family-ledger p, .family-hosts p { margin: 3px 0 0; line-height: 1.9; }
+.family-ledger article > p { margin-top: 16px; }
+.family-hosts { border-block: 1px solid #d0ac76; padding: 5px 0 20px; }
+.scroll-arrow { animation-iteration-count: 3; }
+@media (max-width: 600px) {
+  .family-ledger { grid-template-columns: 1fr; }
+  .wedding-details { padding-inline: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

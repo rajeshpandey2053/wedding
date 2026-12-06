@@ -24,7 +24,7 @@ let musicStopTimer;
 weddingMusic.addEventListener('playing', () => {
   musicToggle.setAttribute('aria-pressed', 'true');
   if (musicStopTimer === undefined) {
-    musicStopTimer = setTimeout(() => weddingMusic.pause(), 30_000);
+    musicStopTimer = setTimeout(() => weddingMusic.pause(), 20_000);
   }
 });
 weddingMusic.addEventListener('pause', () => {

@@ -5,7 +5,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let motion = !reduced.matches;
 try { const saved = localStorage.getItem('wedding-motion'); if (saved !== null) motion = saved === 'on' && !reduced.matches; } catch {}
 document.documentElement.dataset.motion = motion ? 'on' : 'off';
-const weddingMusic = new Audio(new URL('assets/wedding-instrumental.wav', document.currentScript.src));
+const weddingMusic = new Audio(new URL('assets/wedding-music.m4a', document.currentScript.src));
 weddingMusic.preload = 'none';
 weddingMusic.loop = true;
 const musicToggle = document.createElement('button');

@@ -108,3 +108,21 @@ header .text-button{border-bottom:0}
   height: 5px;
   background: linear-gradient(#4a2830, #b49c7d 45%, #654631 65%, #341625);
 }
+
+.music-toggle {
+  position: fixed;
+  z-index: 5;
+  top: max(.75rem, env(safe-area-inset-top));
+  right: max(.75rem, env(safe-area-inset-right));
+  min-height: 44px;
+  padding: .5rem .85rem;
+  border: 1px solid #c8a46d;
+  border-radius: 2rem;
+  background: #431021;
+  color: #fff0d6;
+  font-size: .82rem;
+  cursor: pointer;
+  box-shadow: 0 2px 10px #21030c55;
+}
+.music-toggle::before { content: '♪'; margin-inline-end: .4em; }
+.music-toggle[aria-pressed='true'] { background: #fff0d6; color: #431021; }

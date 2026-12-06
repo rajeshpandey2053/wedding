@@ -126,3 +126,8 @@ header .text-button{border-bottom:0}
 }
 .music-toggle::before { content: '♪'; margin-inline-end: .4em; }
 .music-toggle[aria-pressed='true'] { background: #fff0d6; color: #431021; }
+
+.details-events:has(> article:only-child) {
+  grid-template-columns: minmax(0, 24rem);
+  justify-content: center;
+}

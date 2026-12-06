@@ -23,12 +23,14 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
+          name: github-pages-${{ github.run_attempt }}
       - name: Wait for Pages artifact
         env:
+          ARTIFACT_NAME: github-pages-${{ github.run_attempt }}
           GH_TOKEN: ${{ github.token }}
         run: |
           for attempt in {1..12}; do
-            if gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" --jq '.artifacts[] | select(.name == "github-pages" and .expired == false) | .id' | grep -q .; then
+            if gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" --jq ".artifacts[] | select(.name == \"$ARTIFACT_NAME\" and .expired == false) | .id" | grep -q .; then
               exit 0
             fi
             sleep 5
@@ -38,3 +40,5 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}

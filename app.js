@@ -20,8 +20,18 @@ function playWeddingMusic() {
   weddingMusic.play().catch(() => musicToggle.setAttribute('aria-pressed', 'false'));
 }
 
-weddingMusic.addEventListener('playing', () => musicToggle.setAttribute('aria-pressed', 'true'));
-weddingMusic.addEventListener('pause', () => musicToggle.setAttribute('aria-pressed', 'false'));
+let musicStopTimer;
+weddingMusic.addEventListener('playing', () => {
+  musicToggle.setAttribute('aria-pressed', 'true');
+  if (musicStopTimer === undefined) {
+    musicStopTimer = setTimeout(() => weddingMusic.pause(), 30_000);
+  }
+});
+weddingMusic.addEventListener('pause', () => {
+  clearTimeout(musicStopTimer);
+  musicStopTimer = undefined;
+  musicToggle.setAttribute('aria-pressed', 'false');
+});
 musicToggle.addEventListener('click', () => {
   if (weddingMusic.paused) playWeddingMusic();
   else weddingMusic.pause();
